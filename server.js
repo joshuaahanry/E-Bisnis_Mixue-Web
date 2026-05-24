@@ -312,15 +312,25 @@ app.get('/profil', mustBeLoggedin, (req, res) => {
   const userId = req.user.userid;
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
   const profile = getUserProfile(userId) || {};
-  res.render('profil', { user, profile });
+  
+  // AMBIL DATA KERANJANG AKTIF USER DI SINI
+  const cart = db.prepare('SELECT * FROM carts WHERE user_id = ?').all(userId);
+
+  // Lempar variabel cart ke dalam EJS
+  res.render('profil', { user, profile, cart });
 });
 
-// Route edit profil GET
+// Route edit profil GET (Perbaikan)
 app.get('/editprofil', mustBeLoggedin, (req, res) => {
   const userId = req.user.userid;
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
   const profile = getUserProfile(userId) || {};
-  res.render('editprofil', { user, profile });
+  
+  // Ambil data keranjang aktif milik user agar badge tidak bernilai 0
+  const cart = db.prepare('SELECT * FROM carts WHERE user_id = ?').all(userId);
+
+  // Lempar data ke dalam render mesin EJS
+  res.render('editprofil', { user, profile, cart });
 });
 
 // Route edit profil POST dengan upload foto
@@ -586,15 +596,25 @@ app.post('/checkout-submit', mustBeLoggedin, (req, res) => {
 
 
 
-app.get('/notifikasi', (req, res) => {
+// ✅ KODE YANG SUDAH DIPERBAIKI
+app.get('/notifikasi', mustBeLoggedin, (req, res) => {
   try {
+    const userId = req.user.userid; // Mengambil ID user dari token JWT yang aktif
+
     // Reset flag agar bisa checkout lagi nanti
     req.session.orderCompleted = false;
 
-    const getNotifications = db.prepare('SELECT * FROM notifications ORDER BY created_at DESC');
-    const notifs = getNotifications.all();
+    // 1. Ambil notifikasi khusus milik user yang sedang login saja (Lebih aman)
+    const notifs = db.prepare('SELECT * FROM notifications WHERE user_id = ? ORDER BY created_at DESC').all(userId);
 
-    res.render('notifikasi', { notifs });
+    // 2. Ambil data keranjang milik user ini agar badge di navbar bisa membaca properti cart.length
+    const cart = db.prepare('SELECT * FROM carts WHERE user_id = ?').all(userId);
+
+    // 3. Kirim data notifs dan data cart secara bersamaan ke notifikasi.ejs
+    res.render('notifikasi', { 
+      notifs, 
+      cart 
+    });
   } catch (error) {
     console.error(error);
     res.status(500).send('Error mengambil data notifikasi');

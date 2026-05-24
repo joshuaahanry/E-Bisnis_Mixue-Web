@@ -120,22 +120,22 @@
                         <div class="font-medium text-gray-900">#<%= order.id %></div>
                         <div class="text-xs text-gray-500"><%= new Date(order.tanggal_pesanan).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %></div>
                     </td>
-                    <td class="px-3 py-2"><%= order.pelanggan_nama %></td>
-                    <td class="px-3 py-2 max-w-xs truncate" title="<%= order.alamat_pengiriman %>"><%= order.alamat_pengiriman %></td>
+                    <td class="px-3 py-2"><%= order.recipient_name %></td>
+                    <td class="px-3 py-2 max-w-xs truncate" title="<%= order.address %>"><%= order.address %></td>
                     <td class="px-3 py-2">
-                        <% if (order.items && order.items.length > 0) { %>
-                            <ul class="list-none p-0 m-0 space-y-0.5">
-                                <% order.items.forEach(item => { %>
-                                    <li class="text-xs"><%= item.nama_produk %> (x<%= item.kuantitas %>)</li>
-                                <% }); %>
-                            </ul>
-                        <% } else { %>
-                            Nama Produk
-                        <% } %>
-                    </td>
+  <% if (order.items && order.items.length > 0) { %>
+    <ul class="list-none p-0 m-0 space-y-0.5">
+      <% order.items.forEach(item => { %>
+        <li class="text-xs"><%= item.name %> (x<%= item.quantity %>)</li>
+      <% }); %>
+    </ul>
+  <% } else { %>
+    Nama Produk
+  <% } %>
+</td>
                     <td class="px-3 py-2 text-center">
                         <% if (order.items && order.items.length > 0) { %>
-                            <%= order.items.reduce((total, item) => total + item.kuantitas, 0) %>
+                            <%= order.items.reduce((total, item) => total + item.quantity, 0) %>
                         <% } else { %>
                             0
                         <% } %>

@@ -1,0 +1,10 @@
+node_modules/
+.env
+
+# Mengabaikan database lokal Mixue Anda
+Mixue.db
+Mixue.db-shm
+Mixue.db-wal
+
+# Mengabaikan folder foto profil yang diupload secara lokal
+uploads/

@@ -10,6 +10,10 @@
     body {
       background-color: #f8f9fa;
     }
+    /* Sinkronisasi warna biru badge agar sama dengan halaman notifikasi */
+    .bg-primary {
+      background-color: #0d6efd !important;
+    }
     .profile-card {
       background-color: #fff;
       border-radius: 15px;
@@ -41,7 +45,6 @@
   </style>
 </head>
 <body>
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-danger py-2 fixed-top">
     <div class="container">
       <a class="navbar-brand d-flex justify-content-between align-items-center order-lg-0" href="/">
@@ -51,7 +54,9 @@
       <div class="order-lg-2 nav-btns d-flex align-items-center">
         <button onclick="location.href='/keranjang'" type="button" class="btn text-white position-relative me-2">
           <i class="fa fa-shopping-cart"></i>
-          <span class="position-absolute top-0 start-100 translate-middle badge bg-primary">5</span>
+          <span class="position-absolute top-0 start-100 translate-middle badge bg-primary">
+            <%= (typeof cart !== 'undefined' && cart) ? cart.length : 0 %>
+          </span>
         </button>
         <button type="button" class="btn text-white position-relative" onclick="location.href='/notifikasi'">
           <i class="fa fa-bell"></i>
@@ -89,11 +94,8 @@
       </div>
     </div>
   </nav>
-  <!-- End Navbar -->
-
   <div class="container my-5 pt-5">
     <div class="profile-card text-center">
-      <!-- Foto & Nama -->
       <img
         src="<%= (profile && profile.profile_image) ? '/uploads/' + profile.profile_image : '/uploads/default-profile.png' %>"
         alt="Foto Profil"
@@ -104,19 +106,15 @@
 
       <p class="text-muted"><%= profile && profile.email ? profile.email : (user.email || '-') %></p>
 
-
-      <!-- Tombol Edit -->
       <button onclick="location.href='/editprofil'" class="btn edit-btn px-4 mb-4">
         Edit Profil
       </button>
 
-      <!-- Info Kontak -->
       <div class="text-start mt-3">
         <p><span class="label">Telepon:</span> <%= profile && profile.phone ? profile.phone : '-' %></p>
         <p><span class="label">Alamat:</span> <%= profile && profile.address ? profile.address : '-' %></p>
       </div>
 
-      <!-- Tombol Logout -->
       <div class="d-grid mt-4">
         <button onclick="location.href='/logout'" class="btn logout-btn">
           Logout
